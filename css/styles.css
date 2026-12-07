@@ -162,7 +162,8 @@ a.collab:hover { transform: translateY(-3px); }
 .contact-label { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; opacity: .9; }
 
 .footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; text-align: center; color: var(--muted); font-size: .9rem; }
-
+.footer a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+.footer a:hover { text-decoration-thickness: 2px; }
 /* ---------- Reveal animation ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.in-view { opacity: 1; transform: none; }

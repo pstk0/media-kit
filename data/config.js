@@ -25,8 +25,12 @@ window.MEDIA_KIT_CONFIG = {
     },
     updated: { "pt-BR": "dezembro de 2026", "en-US": "December 2026" },
     footer: {
-      "pt-BR": "© 2026 Bárbara Lima. Todos os direitos reservados. | Criado por Pedro Leal",
-      "en-US": "© 2026 Bárbara Lima. All rights reserved. | Created by Pedro Leal"
+      "pt-BR": "© 2026 Bárbara Lima. Todos os direitos reservados. | Criado por {credit}",
+      "en-US": "© 2026 Bárbara Lima. All rights reserved. | Created by {credit}"
+    },
+    credit: {
+      name: "Pedro Leal",
+      url: "https://github.com/pstk0"   // leave "" to show the name without a link
     }
   },
 

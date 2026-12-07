@@ -196,10 +196,35 @@
 
     $('#name').textContent = p.name || '';
     $('#tagline').textContent = loc(p.tagline);
-    $('#eyebrow').textContent = t('hero.eyebrow') + (updated ? ' · ' + t('hero.updated', { date: updated }) : '');
-    $('#footer-text').textContent = loc(cfg.meta && cfg.meta.footer);
+    $('#eyebrow').textContent = t('hero.eyebrow') + (updated ? ' · ' + t('hero.updated', { date: updated }) : '');  
   }
+ function renderFooter() {
+    var footer = $('#footer-text');
+    var m = cfg.meta || {};
+    var credit = m.credit || {};
+    var text = loc(m.footer);
+    clear(footer);
 
+    // No placeholder or no credit name: show the text as is
+    if (!credit.name || text.indexOf('{credit}') === -1) {
+      footer.textContent = text.replace('{credit}', credit.name || '');
+      return;
+    }
+
+    // With a URL the name becomes a link; without one it stays plain text
+    var creditNode = credit.url
+      ? el('a', {
+          href: credit.url, target: '_blank', rel: 'noopener noreferrer',
+          'aria-label': credit.name + ' (GitHub) ' + t('social.opensNewTab'),
+          text: credit.name
+        })
+      : document.createTextNode(credit.name);
+
+    var parts = text.split('{credit}');
+    footer.appendChild(document.createTextNode(parts[0]));
+    footer.appendChild(creditNode);
+    footer.appendChild(document.createTextNode(parts.slice(1).join('')));
+  }
   function avatarAlt() {
     var p = cfg.profile || {};
     return loc(p.imageAlt) || t('profile.altDefault', { name: p.name || '' });
@@ -407,6 +432,7 @@
   /* Re-renders everything that depends on the language */
   function renderAll() {
     renderHeaderText();
+    renderFooter();
     refreshAvatarAlt();
     renderAbout();
     renderSocials();
