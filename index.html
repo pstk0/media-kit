@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Lets the browser paint dark form controls and scrollbars for dark-mode users -->
+  <meta name="color-scheme" content="light dark">
+  <title>Media Kit</title>
+  <meta name="description" content="Media kit de criador de conteúdo">
+
+  <!-- Runs BEFORE the CSS, so the very first paint already has the right theme (no flash).
+       Saved choice -> OS preference. The storage key MUST match STORAGE.theme in js/main.js. -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('media-kit-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Ir para o conteúdo</a>
+
+  <header class="hero" id="top">
+    <div class="container hero-inner">
+      <div id="avatar" class="avatar"></div>
+      <div class="hero-text">
+        <p class="eyebrow" id="eyebrow">Media Kit</p>
+        <h1 id="name">Your Name</h1>
+        <p class="tagline" id="tagline"></p>
+        <div class="hero-actions">
+          <a class="btn" id="cta" href="#contact" data-i18n="hero.cta">Trabalhe comigo</a>
+          <button class="btn btn-ghost" id="print-btn" type="button" data-i18n="hero.print">Salvar em PDF</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky bar: section links on the left, language + theme controls on the right -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <nav aria-label="Seções da página" data-i18n-attr="aria-label:nav.label">
+        <ul id="nav-list"></ul>
+      </nav>
+
+      <div class="controls" role="group" aria-label="Preferências" data-i18n-attr="aria-label:controls.group">
+        <!-- Shows the current language; its accessible name is filled in by main.js -->
+        <button id="lang-toggle" class="control" type="button">
+          <span aria-hidden="true">🌐</span>
+          <span id="lang-current">PT-BR</span>
+        </button>
+
+        <!-- Fixed label + aria-pressed ("true" = dark mode on). The icon shows the CURRENT mode. -->
+        <button id="theme-toggle" class="control" type="button" aria-pressed="false">
+          <span class="icon-sun" aria-hidden="true">☀️</span>
+          <span class="icon-moon" aria-hidden="true">🌙</span>
+          <span class="control-text" data-i18n="theme.toggle">Modo escuro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="container">
+    <noscript><p class="card">Ative o JavaScript para ver este media kit. / Please enable JavaScript to view this media kit.</p></noscript>
+
+    <section id="about" class="section reveal" aria-labelledby="about-title">
+      <h2 id="about-title" data-i18n="about.title">Sobre mim</h2>
+      <p id="bio" class="bio"></p>
+    </section>
+
+    <section id="social" class="section reveal" aria-labelledby="social-title">
+      <h2 id="social-title" data-i18n="social.title">Me encontre online</h2>
+      <ul id="social-list" class="social-list"></ul>
+    </section>
+
+    <section id="stats" class="section" aria-labelledby="stats-title">
+      <h2 id="stats-title" data-i18n="stats.title">Estatísticas das redes</h2>
+      <div id="stats-groups"></div>
+    </section>
+
+    <section id="audience" class="section reveal" aria-labelledby="audience-title">
+      <h2 id="audience-title" data-i18n="audience.title">Audiência</h2>
+      <div id="audience-grid" class="grid grid-3"></div>
+    </section>
+
+    <section id="collabs" class="section reveal" aria-labelledby="collabs-title">
+      <h2 id="collabs-title" data-i18n="collabs.title">Parcerias anteriores</h2>
+      <div id="collabs-grid" class="grid grid-3"></div>
+    </section>
+
+    <section id="rates" class="section reveal" aria-labelledby="rates-title">
+      <h2 id="rates-title" data-i18n="rates.title">Tabela de preços</h2>
+      <div id="rates-grid" class="grid grid-3"></div>
+      <p id="rates-note" class="note"></p>
+    </section>
+
+    <section id="contact" class="section reveal" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-i18n="contact.title">Vamos trabalhar juntos</h2>
+      <div class="card contact-card">
+        <ul id="contact-list" class="contact-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p id="footer-text"></p></div>
+  </footer>
+
+  <script src="data/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
