@@ -40,8 +40,8 @@ window.MEDIA_KIT_CONFIG = {
   about: {
     maxChars: 400,                 // per language; longer text is cut with "…" (see console warning)
     bio: {
-      "pt-BR": "Oi, eu sou a Bárbara, criadora baseada em São Paulo que compartilha viagens slow, guias de cidades e dicas de estilo de vida sustentável. Há cinco anos construo uma comunidade engajada que confia nas minhas recomendações sinceras. Faço parcerias com marcas de viagem, bem-estar e design para criar histórias autênticas que inspiram ação.",
-      "en-US": "Hi, I'm Bárbara, a São Paulo-based creator sharing slow travel, city guides and sustainable lifestyle tips. For five years I've built a warm, engaged community that trusts my honest recommendations. I partner with brands in travel, wellness and design to create authentic stories that feel natural and inspire action."
+      "pt-BR": "Oi, eu sou a Bárbara, criadora de conteúdo baseada em São Paulo que compartilha sobre minha carreira, dicas de entrevista e estilo de vida. Há dois anos construo uma comunidade engajada que confia nas minhas recomendações sinceras. Faço parcerias com marcas de educação, inteligência artificial, bem-estar e design para criar histórias autênticas que inspiram ação.",
+      "en-US": "Hi, I'm Bárbara, a São Paulo-based content creator sharing about my career, interview tips and lifestyle. For two years I've built a warm, engaged community that trusts my honest recommendations. I partner with brands in education, artificial intelligence, wellness and design to create authentic stories that feel natural and inspire action."
     }
   },
 
