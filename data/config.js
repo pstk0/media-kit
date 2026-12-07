@@ -30,7 +30,7 @@ window.MEDIA_KIT_CONFIG = {
     },
     credit: {
       name: "Pedro Leal",
-      url: "https://github.com/pstk0"   // leave "" to show the name without a link
+      url: https://github.com/pstk0   // leave "" to show the name without a link
     }
   },
 
