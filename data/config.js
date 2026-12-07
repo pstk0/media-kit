@@ -36,7 +36,7 @@ window.MEDIA_KIT_CONFIG = {
 
   profile: {
     name: "Bárbara Lima",
-    tagline: { "pt-BR": "Criadora de Carreiras & Lifestyle", "en-US": "Career & Lifestyle Creator" },
+    tagline: { "pt-BR": "Criadora de conteúdo de Carreiras & Lifestyle", "en-US": "Career & Lifestyle Content Creator" },
     image: "assets/profile.jpg",   // path or full URL; initials are shown if it fails to load
     imageAlt: { "pt-BR": "Retrato de Bárbara Lima", "en-US": "Portrait of Bárbara Lima" }
   },
